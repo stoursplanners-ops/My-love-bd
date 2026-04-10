@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Maryam</title>
+    <meta name="description" content="A lovely birthday surprise website for Maryam from Haider.">
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <!-- Three.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+    <!-- Particle Canvas for ambient background (separate from 3D object) -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Welcome Gate / Hidden Gift Cover -->
+    <div id="welcome-gate" class="gate slide-up-hide">
+        <div class="gate-content glass">
+            <h1 class="sparkle-text blur-in">Maryam...</h1>
+            <p class="fade-in-delayed sub-title-cursive">I made something special just for you.</p>
+            <p class="fade-in-delayed">Make sure your volume is on, take a deep breath, and click to open your surprise.</p>
+            <button id="open-btn" class="heart-btn heartbeat pulse-anim">❤️</button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main id="main-content" class="hidden">
+        
+        <!-- Section 1: Hero Wish -->
+        <section class="section section-hero" id="hero">
+            <div class="content-wrapper text-center">
+                <p class="subtitle reveal">To my incredibly beautiful future wife...</p>
+                <h2 class="title reveal-delayed">Happy Birthday,<br/><span class="highlight text-glow name-huge">Maryam</span></h2>
+                <div class="hero-decorative-line reveal-delayed"></div>
+                <p class="description reveal-delayed-more">Today is all about celebrating you. Every smile, every laugh, and the beautiful light you bring into my world.</p>
+                <p class="signature reveal-delayed-more mt-4">With all my love, <br>Haider.</p>
+            </div>
+            <a href="#countdown" class="scroll-down fade-in-delayed"><span>Scroll</span><div class="arrow-down"></div></a>
+        </section>
+
+        <!-- Section 2: 3D Heart Visual (Interactive) -->
+        <section class="section section-dark text-center" id="3d-heart-section">
+            <div class="content-wrapper reveal">
+                <h3 class="section-title">My Heart is Yours</h3>
+                <p class="section-subtitle">It beats only for you. (Move your finger or mouse over it)</p>
+                <div id="canvas-container-3d" class="canvas-3d-box glass"></div>
+            </div>
+        </section>
+
+        <!-- Section 3: Countdown / Date -->
+        <section class="section section-dark blur-bg text-center" id="countdown">
+            <div class="content-wrapper reveal">
+                <div class="date-badge">May 31</div>
+                <h3 class="section-title text-glow">The Best Day of the Year</h3>
+                <p class="description">The day the world changed for the better, because it was the day you were born.</p>
+                
+                <div class="countdown-wrapper mt-4">
+                    <div class="time-box">
+                        <span id="days" class="number">--</span>
+                        <span class="label">Days</span>
+                    </div>
+                    <div class="time-box">
+                        <span id="hours" class="number">--</span>
+                        <span class="label">Hours</span>
+                    </div>
+                    <div class="time-box">
+                        <span id="mins" class="number">--</span>
+                        <span class="label">Mins</span>
+                    </div>
+                    <div class="time-box">
+                        <span id="secs" class="number">--</span>
+                        <span class="label">Secs</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Deepest Wishes -->
+        <section class="section" id="wish">
+            <div class="content-wrapper text-center">
+                <h3 class="section-title reveal">My Deepest Wishes</h3>
+                <div class="wish-card glass reveal-slide">
+                    <p>Maryam, my beautiful future wife and the love of my life. I wish for your days to be as bright as the joy you bring into my life. Every single moment spent with you feels like pure magic.</p>
+                    <p>May every beautiful dream you chase become a reality. I want you to always know just how deeply, crazily, and unconditionally you are loved. You are my greatest blessing, my safe place, and my favorite person.</p>
+                    <p class="signature-cursive mt-4">Forever Yours, Haider</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: A Letter to My Wife -->
+        <section class="section section-dark text-center" id="letter">
+            <div class="content-wrapper">
+                <h3 class="section-title reveal">A Letter to My Future Wife</h3>
+                <div class="wish-card glass reveal-slide">
+                    <p class="sub-title-cursive mt-2" style="text-align: left; margin-bottom: 1rem;">My Dearest Maryam,</p>
+                    <p style="text-align: left;">The thought of becoming your husband is the greatest dream of my life. Dreaming of our future together gives my life a meaning I never knew existed. You are not just my future wife; you are my best friend, my soulmate, and my entire world.</p>
+                    <p style="text-align: left;">I promise to spend the rest of my days making sure you know how incredibly loved you are.</p>
+                    <p class="signature-cursive mt-4" style="text-align: right;">Your Future Husband, Haider</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: My Promises to You -->
+        <section class="section text-center" id="promises">
+            <div class="content-wrapper">
+                <h3 class="section-title reveal">My Lifelong Promises</h3>
+                <p class="section-subtitle reveal">Vows I will keep until the end of time.</p>
+                <div class="accordion reveal">
+                    <div class="accordion-item">
+                        <button class="accordion-header">I Promise to Always Protect You <span class="icon">+</span></button>
+                        <div class="accordion-content">
+                            <p>To be your safe space, your shield against the world, and to always prioritize your peace, Maryam.</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <button class="accordion-header">I Promise to Make You Smile <span class="icon">+</span></button>
+                        <div class="accordion-content">
+                            <p>Even when times get tough, I promise to be the reason you laugh. Your smile is my favorite thing on this earth.</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <button class="accordion-header">I Promise to Choose You <span class="icon">+</span></button>
+                        <div class="accordion-content">
+                            <p>Every single day, in every single lifetime, I will always choose you. You will be my one and only wife.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Timeline of Us -->
+        <section class="section section-dark blur-bg timeline-section" id="timeline">
+            <div class="content-wrapper">
+                <h3 class="section-title reveal text-center">Our Beautiful Journey</h3>
+                <p class="section-subtitle reveal text-center">Every second with you is a memory I cherish.</p>
+                
+                <div class="timeline reveal-slide">
+                    <div class="timeline-item">
+                        <div class="dot"></div>
+                        <div class="time-content glass">
+                            <h4>The Beginning</h4>
+                            <p>Everything changed the moment you entered my life. It was the start of the most beautiful story.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="dot"></div>
+                        <div class="time-content glass">
+                            <h4>The First Smile</h4>
+                            <p>Seeing you smile for the first time... I knew right then that I'd do anything to keep that smile safe.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="dot"></div>
+                        <div class="time-content glass">
+                            <h4>Every New Day</h4>
+                            <p>Whether it's the quiet moments or the loud laughs, waking up knowing I have you is my greatest gift.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Section 7: Flip Cards (Reasons Why) -->
+        <section class="section section-dark blur-bg text-center" id="reasons">
+            <div class="content-wrapper">
+                <h3 class="section-title reveal">3 of the Million Reasons I Love You</h3>
+                
+                <div class="flip-cards-container reveal">
+                    <!-- Card 1 -->
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front glass">
+                                <h4>Reason #1</h4>
+                                <p>Hover or Tap</p>
+                            </div>
+                            <div class="flip-card-back glass-back">
+                                <p>Your laugh. It's my absolute favorite sound in the entire world.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="flip-card delay-1">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front glass">
+                                <h4>Reason #2</h4>
+                                <p>Hover or Tap</p>
+                            </div>
+                            <div class="flip-card-back glass-back">
+                                <p>The way you care. You have the kindest, most beautiful heart.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="flip-card delay-2">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front glass">
+                                <h4>Reason #3</h4>
+                                <p>Hover or Tap</p>
+                            </div>
+                            <div class="flip-card-back glass-back">
+                                <p>How you look at me. It makes me feel like I can conquer the world.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 8: Quotes -->
+        <section class="section" id="quotes">
+            <div class="content-wrapper">
+                <h3 class="section-title reveal text-center">Whispers of Love</h3>
+                
+                <div class="quotes-container">
+                    <div class="quote-card glass reveal-slide">
+                        <span class="quote-mark">“</span>
+                        <p class="quote-text">If I had a flower for every time I thought of you... I could walk through my garden forever.</p>
+                    </div>
+                    
+                    <div class="quote-card glass reveal-slide delay-1">
+                        <span class="quote-mark">“</span>
+                        <p class="quote-text">I look at you and see the rest of my life in front of my eyes.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 9: Respect & Appreciation -->
+        <section class="section section-dark blur-bg" id="appreciation">
+            <div class="content-wrapper">
+                <h3 class="section-title reveal text-center">Why I Admire You So Much</h3>
+                <p class="section-subtitle reveal text-center">Because love is built on deep respect.</p>
+                
+                <div class="accordion reveal">
+                    <div class="accordion-item">
+                        <button class="accordion-header">Your Beautiful Heart <span class="icon">+</span></button>
+                        <div class="accordion-content">
+                            <p>Maryam, your kindness and the way you care for others never ceases to amaze me. You have a heart of pure gold, and it radiates everywhere you go. I respect your empathy deeply.</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <button class="accordion-header">Your Incredible Strength <span class="icon">+</span></button>
+                        <div class="accordion-content">
+                            <p>The resilience you show every single day is truly inspiring to me. You handle life's challenges with such grace and courage, and it makes me so proud to be yours.</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <button class="accordion-header">Just Being You <span class="icon">+</span></button>
+                        <div class="accordion-content">
+                            <p>I respect your mind, your passions, and your beautiful light. Never change who you are, because who you are is absolutely perfect to me. You are my Queen.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 10: Music/Vibe -->
+        <section class="section text-center" id="music">
+            <div class="content-wrapper reveal">
+                <h3 class="section-title text-glow">The Soundtrack of Us</h3>
+                <div class="music-player glass">
+                    <div class="vinyl-record pulse-anim">🎵</div>
+                    <h4>Our Song</h4>
+                    <p class="artist">Haider & Maryam - Endless Love</p>
+                    <audio id="bg-music" loop>
+                        <source src="assets/music.mp3" type="audio/mpeg">
+                        Your browser does not support the audio element.
+                    </audio>
+                    <div class="play-bar">
+                        <div class="play-progress"></div>
+                    </div>
+                    <p class="music-note mt-2">Imagine our favorite song playing right here. ✨</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 11: Final Surprise -->
+        <section class="section section-dark" id="final-surprise">
+            <div class="content-wrapper text-center">
+                <h3 class="section-title reveal">One Last Thing...</h3>
+                <p class="section-subtitle reveal">Click the gift box below</p>
+                
+                <div class="gift-container reveal">
+                    <button class="gift-box" id="gift-box">
+                        <div class="lid"></div>
+                        <div class="box"></div>
+                    </button>
+                </div>
+                
+                <div id="final-message" class="hidden final-message glass">
+                    <h2 class="name-huge">I Love You, Maryam.</h2>
+                    <p>Forever and always.<br>Happy Birthday, my beautiful future wife. ❤️</p>
+                    <p class="signature-cursive">Yours forever, Haider</p>
+                    <div class="final-hearts">
+                        <span>💗</span><span>🌹</span><span>💝</span>
+                    </div>
+                </div>
+                
+            </div>
+        </section>
+
+    </main>
+
+    <script src="main.js"></script>
+</body>
+</html>
